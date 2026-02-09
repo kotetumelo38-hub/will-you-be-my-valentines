@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Luyanda 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            color: #5a3d5c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 1s ease;
+        }
+        
+        /* Page 1 - Proposal */
+        .page {
+            display: none;
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 40px 30px;
+            position: relative;
+            z-index: 1;
+            margin: 20px 0;
+        }
+        
+        .active-page {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.5);
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+        
+        .name-highlight {
+            color: #ff0066;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8a4b8c;
+            font-weight: 300;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .message-box {
+            background: linear-gradient(145deg, #fff5f7, #ffe8ec);
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #d63384;
+        }
+        
+        .message-box h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+        
+        .message-box p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        /* Question Section */
+        .question-container {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(145deg, #fff0f3, #ffe4e9);
+            border-radius: 15px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .question-container h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            position: relative;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #ff0066, #ff6699);
+            color: white;
+            transform: scale(1);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #8a4b8c, #b57fb3);
+            color: white;
+            position: absolute;
+            transition: all 0.5s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Fireworks effect */
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        /* Page 2 - Activities Selection */
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .activity-card {
+            background: linear-gradient(145deg, #fff5f7, #ffe8ec);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0066;
+            box-shadow: 0 15px 30px rgba(255, 0, 102, 0.2);
+        }
+        
+        .activity-card.selected {
+            border-color: #ff0066;
+            background: linear-gradient(145deg, #ffe4e9, #ffd1dc);
+            transform: scale(1.05);
+        }
+        
+        .activity-icon {
+            font-size: 3.5rem;
+            color: #ff0066;
+            margin-bottom: 20px;
+        }
+        
+        .activity-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+        
+        .activity-description {
+            line-height: 1.6;
+            color: #5a3d5c;
+        }
+        
+        .continue-btn {
+            display: block;
+            margin: 40px auto 0;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(to right, #ff0066, #ff6699);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255, 0, 102, 0.3);
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 0, 102, 0.4);
+        }
+        
+        .continue-btn:disabled {
+            background: linear-gradient(to right, #cccccc, #dddddd);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Page 3 - Love Note */
+        .love-note-container {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(145deg, #fff5f7, #ffe8ec);
+            border-radius: 15px;
+            margin-top: 30px;
+            position: relative;
+        }
+        
+        .love-note-container h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            margin-bottom: 25px;
+            font-size: 2.8rem;
+        }
+        
+        .love-note {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5a3d5c;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 5px solid #ff0066;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff0066;
+            margin-top: 30px;
+        }
+        
+        .final-heart {
+            font-size: 4rem;
+            color: #ff0066;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .restart-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(to right, #8a4b8c, #b57fb3);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 30px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(138, 75, 140, 0.3);
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .page {
+                padding: 25px 20px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+                min-height: 150px;
+            }
+            
+            .question-container h2 {
+                font-size: 2.2rem;
+            }
+            
+            .activity-card {
+                padding: 20px;
+            }
+            
+            .activity-icon {
+                font-size: 2.8rem;
+            }
+            
+            .activity-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                min-height: 200px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            
+            .btn-no {
+                position: relative;
+            }
+            
+            .question-container h2 {
+                font-size: 1.8rem;
+            }
+            
+            .activities-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Page 1: Proposal -->
+    <div class="page active-page" id="page1">
+        <div class="header">
+            <h1>For My Beautiful <span class="name-highlight">Luyanda</span> 💖</h1>
+            <p class="subtitle">A special question just for you, my love...</p>
+        </div>
+        
+        <div class="content">
+            <div class="message-box">
+                <h2>My Dearest Luyanda,</h2>
+                <p>From the moment I met you, my life has been filled with more joy, laughter, and love than I ever thought possible. Every day with you feels like a beautiful adventure, and I cherish every moment we share.</p>
+                <p>Your smile lights up my world, your kindness touches my heart, and your love gives me strength. I feel so incredibly lucky to have you in my life.</p>
+                <p>With Valentine's Day approaching, I have one very important question to ask you...</p>
+            </div>
+            
+            <div class="question-container">
+                <h2>My Sweet Luyanda, Will You Be My Valentine?</h2>
+                
+                <div class="buttons-container" id="buttonsContainer">
+                    <button class="btn btn-yes" id="yesBtn">
+                        <i class="fas fa-heart"></i> YES! Of Course!
+                    </button>
+                    <button class="btn btn-no" id="noBtn">
+                        <i class="fas fa-question"></i> No... maybe?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 2: Activities Selection -->
+    <div class="page" id="page2">
+        <div class="header">
+            <h1>Let's Celebrate Together, <span class="name-highlight">Luyanda</span>! 💝</h1>
+            <p class="subtitle">Choose how we'll celebrate our Valentine's Day</p>
+        </div>
+        
+        <div class="message-box">
+            <p>I'm so excited that you said YES! Now, I want you to choose how we'll celebrate our special day together. Pick one of these options below, and I'll make it happen!</p>
+        </div>
+        
+        <div class="activities-container">
+            <div class="activity-card" id="picnicCard">
+                <div class="activity-icon">
+                    <i class="fas fa-basket-simple"></i>
+                </div>
+                <h3 class="activity-title">Romantic Picnic</h3>
+                <p class="activity-description">A beautiful picnic in the park with your favorite foods, soft blankets, and just us enjoying each other's company under the open sky.</p>
+            </div>
+            
+            <div class="activity-card" id="dinnerCard">
+                <div class="activity-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3 class="activity-title">Special Dinner/Lunch</h3>
+                <p class="activity-description">A delicious meal at your favorite restaurant or a home-cooked candlelit dinner made with all my love just for you.</p>
+            </div>
+            
+            <div class="activity-card" id="prisonBreakCard">
+                <div class="activity-icon">
+                    <i class="fas fa-lock-open"></i>
+                </div>
+                <h3 class="activity-title">Prison Break Market</h3>
+                <p class="activity-description">An adventurous day exploring markets, trying new foods, and escaping the ordinary - our own little "prison break" from routine!</p>
+            </div>
+        </div>
+        
+        <button class="continue-btn" id="continueBtn" disabled>
+            Continue to Love Note <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+    
+    <!-- Page 3: Love Note -->
+    <div class="page" id="page3">
+        <div class="header">
+            <h1>To My <span class="name-highlight">Luyanda</span>, With All My Love 💌</h1>
+            <p class="subtitle">A special note just for you</p>
+        </div>
+        
+        <div class="love-note-container">
+            <h2>My Forever Valentine</h2>
+            
+            <div class="love-note">
+                <p>My dearest Luyanda,</p>
+                <p>As we prepare to celebrate Valentine's Day together, I want you to know how truly special you are to me. You're not just my girlfriend; you're my best friend, my confidante, my greatest supporter, and the love of my life.</p>
+                <p>Every moment with you is a treasure. Whether we're laughing together, having deep conversations, or just enjoying each other's presence in comfortable silence, I feel complete when I'm with you.</p>
+                <p>Thank you for saying yes to being my Valentine. Thank you for choosing how we'll celebrate. But most of all, thank you for being you - the incredible, beautiful, amazing woman who has captured my heart completely.</p>
+                <p>I promise to cherish you, respect you, support you, and love you more with each passing day. You make me want to be a better person, and I'm so grateful for your presence in my life.</p>
+                <p>No matter what adventures lie ahead, I want to experience them all with you by my side.</p>
+                <p>Forever yours,</p>
+            </div>
+            
+            <div class="signature">Your Loving Valentine</div>
+            
+            <div class="final-heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <button class="restart-btn" id="restartBtn">
+                <i class="fas fa-redo"></i> Read Again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts background
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 3 + 5;
+                
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}vw`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Move the "No" button randomly
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            
+            // Calculate random position within container
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            // Make sure we don't go off screen on mobile
+            const safeMaxX = Math.min(maxX, window.innerWidth - noBtn.offsetWidth - 40);
+            
+            const randomX = Math.max(10, Math.random() * safeMaxX);
+            const randomY = Math.max(10, Math.random() * maxY);
+            
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+        
+        // Create fireworks effect
+        function createFireworks() {
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const fireworkColors = ['#ff0066', '#ff6699', '#ff3366', '#ff66b2', '#ff3385'];
+            
+            for (let i = 0; i < 80; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                // Random position around the yes button
+                const yesBtn = document.getElementById('yesBtn');
+                const rect = yesBtn.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 50;
+                const x = centerX + Math.cos(angle) * distance;
+                const y = centerY + Math.sin(angle) * distance;
+                
+                firework.style.left = `${x}px`;
+                firework.style.top = `${y}px`;
+                firework.style.backgroundColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                
+                document.body.appendChild(firework);
+                
+                // Animate firework
+                const startX = centerX;
+                const startY = centerY;
+                
+                const animation = firework.animate([
+                    { 
+                        transform: `translate(0, 0) scale(1)`,
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translate(${x - startX}px, ${y - startY}px) scale(0.5)`,
+                        opacity: 0.8
+                    },
+                    { 
+                        transform: `translate(${x - startX + (Math.random() * 40 - 20)}px, ${y - startY + (Math.random() * 40 - 20)}px) scale(0.1)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: 800 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.9, 0.1)'
+                });
+                
+                // Remove firework after animation completes
+                animation.onfinish = () => {
+                    firework.remove();
+                };
+            }
+            
+            // Change background for celebration
+            document.body.style.background = 'linear-gradient(135deg, #ff0066, #ff6699, #ffafbd)';
+            
+            // Return to original background after 3 seconds
+            setTimeout(() => {
+                document.body.style.background = 'linear-gradient(135deg, #ffafbd, #ffc3a0)';
+            }, 3000);
+        }
+        
+        // Change page function
+        function goToPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the requested page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Scroll to top of page
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Track selected activity
+        let selectedActivity = null;
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            
+            // Set up the moving "No" button
+            const noBtn = document.getElementById('noBtn');
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            // Handle "Yes" button click
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.addEventListener('click', function() {
+                createFireworks();
+                
+                // Wait for fireworks then go to next page
+                setTimeout(() => {
+                    goToPage('page2');
+                }, 1500);
+            });
+            
+            // Set up activity selection
+            const activityCards = document.querySelectorAll('.activity-card');
+            const continueBtn = document.getElementById('continueBtn');
+            
+            activityCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selection from all cards
+                    activityCards.forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selection to clicked card
+                    this.classList.add('selected');
+                    
+                    // Enable continue button
+                    continueBtn.disabled = false;
+                    
+                    // Store selected activity
+                    selectedActivity = this.id;
+                });
+            });
+            
+            // Handle continue button click
+            continueBtn.addEventListener('click', function() {
+                if (!this.disabled) {
+                    goToPage('page3');
+                    
+                    // Add selected activity to love note
+                    const loveNote = document.querySelector('.love-note');
+                    let activityText = '';
+                    
+                    if (selectedActivity === 'picnicCard') {
+                        activityText = "I'm so excited for our romantic picnic! I'll pack all your favorite foods and find the perfect spot for us to enjoy the day together.";
+                    } else if (selectedActivity === 'dinnerCard') {
+                        activityText = "I can't wait for our special dinner together! Whether we go to your favorite restaurant or I cook for you, it will be a night to remember.";
+                    } else if (selectedActivity === 'prisonBreakCard') {
+                        activityText = "Our 'Prison Break Market' adventure is going to be so much fun! We'll explore, try new things, and make wonderful memories together.";
+                    }
+                    
+                    // Add activity text to love note
+                    const activityParagraph = document.createElement('p');
+                    activityParagraph.innerHTML = `<strong>P.S.</strong> ${activityText}`;
+                    loveNote.appendChild(activityParagraph);
+                }
+            });
+            
+            // Handle restart button
+            const restartBtn = document.getElementById('restartBtn');
+            restartBtn.addEventListener('click', function() {
+                // Reset activity selection
+                activityCards.forEach(card => {
+                    card.classList.remove('selected');
+                });
+                continueBtn.disabled = true;
+                selectedActivity = null;
+                
+                // Go back to first page
+                goToPage('page1');
+                
+                // Move the no button to a new position
+                setTimeout(moveNoButton, 100);
+            });
+            
+            // Move the no button initially
+            setTimeout(moveNoButton, 500);
+            
+            // Add a surprise message after 15 seconds
+            setTimeout(() => {
+                const subtitle = document.querySelector('.subtitle');
+                if (subtitle) {
+                    subtitle.innerHTML += ' <span style="color:#ff0066;"><i class="fas fa-heart"></i> I love you, Luyanda!</span>';
+                }
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
